@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MITS Academy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background: #f4f6fb;
+            color: #222;
+        }
+        header {
+            background: #2d3e50;
+            color: #fff;
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+        nav {
+            background: #1a2533;
+            padding: 0.5rem 0;
+            text-align: center;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #ffb400;
+        }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 2rem;
+        }
+        h2 {
+            color: #2d3e50;
+        }
+        .cta-btn {
+            background: #ffb400;
+            color: #222;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        .cta-btn:hover {
+            background: #e09e00;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 0;
+            background: #2d3e50;
+            color: #fff;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MITS Academy</h1>
+        <p>Your Gateway to Excellence in Education</p>
+    </header>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="container">
+        <section id="about">
+            <h2>About Us</h2>
+            <p>
+                MITS Academy is dedicated to providing quality education and skill development for students and professionals. Our experienced faculty and modern curriculum ensure you are ready for the challenges of tomorrow.
+            </p>
+        </section>
+        <section id="courses">
+            <h2>Our Courses</h2>
+            <ul>
+                <li>Computer Science & Engineering</li>
+                <li>Electronics & Communication</li>
+                <li>Mechanical Engineering</li>
+                <li>Business Administration</li>
+                <li>Data Science & AI</li>
+            </ul>
+            <button class="cta-btn" onclick="enrollNow()">Enroll Now</button>
+        </section>
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <form id="contactForm" onsubmit="return submitForm(event)">
+                <label>
+                    Name:<br>
+                    <input type="text" id="name" required>
+                </label><br><br>
+                <label>
+                    Email:<br>
+                    <input type="email" id="email" required>
+                </label><br><br>
+                <label>
+                    Message:<br>
+                    <textarea id="message" rows="4" required></textarea>
+                </label><br><br>
+                <button type="submit" class="cta-btn">Send Message</button>
+            </form>
+            <div id="formMsg" style="margin-top:1rem;color:green;"></div>
+        </section>
+    </div>
+    <footer>
+        &copy; 2025 MITS Academy. All rights reserved.
+    </footer>
+    <script>
+        function enrollNow() {
+            alert("Thank you for your interest! Please contact us for enrollment details.");
+        }
+        function submitForm(event) {
+            event.preventDefault();
+            document.getElementById('formMsg').textContent = "Thank you for contacting us, " + document.getElementById('name').value + "!";
+            document.getElementById('contactForm').reset();
+            return false;
+        }
+    </script>
+</body>
+</html>
